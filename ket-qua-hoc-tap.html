@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết quả học tập - HUCE PORTAL</title>
+    <!-- Bootstrap 5 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            background-color: #e9ecef; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+            font-size: 0.82rem; 
+            color: #333; 
+        }
+        
+        /* Top Navigation Bar */
+        .navbar-custom { 
+            background-color: #ffffff; 
+            border-bottom: 1px solid #dee2e6; 
+            padding: 6px 20px; 
+        }
+        .search-input-group { width: 320px; }
+        .search-input-group .form-control { 
+            border-radius: 20px 0 0 20px; 
+            border-right: none; 
+            background-color: #f8f9fa; 
+            font-size: 0.8rem; 
+        }
+        .search-input-group .btn { 
+            border-radius: 0 20px 20px 0; 
+            border-left: none; 
+            background-color: #f8f9fa; 
+            color: #6c757d; 
+        }
+
+        /* Sidebar Menu Popover */
+        .sidebar-container { 
+            position: fixed; 
+            left: 0; 
+            top: 70px; 
+            z-index: 1050; 
+            display: flex; 
+            align-items: flex-start; 
+        }
+        .sidebar-grid-btn { 
+            background-color: #ffffff; 
+            border: 1px solid #ced4da; 
+            border-left: none; 
+            padding: 10px 12px; 
+            border-radius: 0 4px 4px 0; 
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.05); 
+            cursor: pointer; 
+        }
+        .sidebar-menu { 
+            width: 220px; 
+            background: #ffffff; 
+            border: 1px solid #dee2e6; 
+            border-radius: 0 4px 4px 0; 
+            box-shadow: 4px 4px 12px rgba(0,0,0,0.1); 
+            display: none; 
+        }
+        .sidebar-menu.show { display: block; }
+        .sidebar-menu .list-group-item { 
+            font-size: 0.78rem; 
+            font-weight: 600; 
+            color: #495057; 
+            text-transform: uppercase; 
+            border-left: none; 
+            border-right: none; 
+            padding: 12px 15px; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            text-decoration: none;
+        }
+        .sidebar-menu .list-group-item:hover { 
+            background-color: #f8f9fa; 
+            color: #007bff; 
+        }
+        .sidebar-menu .list-group-item i.menu-icon { 
+            font-size: 1.1rem; 
+            margin-right: 10px; 
+            color: #555; 
+        }
+        .color-dots { 
+            padding: 10px 15px; 
+            display: flex; 
+            gap: 8px; 
+            align-items: center; 
+        }
+        .color-dot { 
+            width: 14px; 
+            height: 14px; 
+            border-radius: 50%; 
+            display: inline-block; 
+            cursor: pointer; 
+        }
+        .dot-white { background: #fff; border: 1px solid #ccc; }
+        .dot-navy { background: #3f51b5; }
+        .dot-purple { background: #9c27b0; }
+        .dot-blue { background: #3f51b5; }
+        .dot-red { background: #d32f2f; }
+        .dot-cyan { background: #00bcd4; }
+
+        /* Main Content Header Title */
+        .page-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #007bff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        /* Result Table Container */
+        .table-responsive-custom {
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            max-height: calc(100vh - 150px);
+            overflow-y: auto;
+        }
+
+        .table-result {
+            margin-bottom: 0;
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.76rem;
+            white-space: nowrap;
+        }
+
+        .table-result th, .table-result td {
+            border: 1px solid #dee2e6;
+            padding: 6px 8px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .table-result th {
+            background-color: #f1f5f9;
+            color: #007bff;
+            font-weight: 600;
+        }
+
+        .table-result td.text-left {
+            text-align: left !important;
+        }
+
+        /* Header Sub-group */
+        .semester-header {
+            background-color: #ffffff !important;
+            text-align: left !important;
+            font-weight: 700;
+            color: #007bff !important;
+            padding: 8px 12px !important;
+        }
+
+        /* Red Highlight Texts */
+        .text-danger-custom {
+            color: #d9534f !important;
+            font-weight: 600;
+        }
+
+        /* Status Icons */
+        .status-icon-pass {
+            color: #28a745;
+            font-size: 1rem;
+        }
+        .status-icon-fail {
+            color: #dc3545;
+            font-size: 1rem;
+        }
+
+        /* Summary Footer Section */
+        .summary-row td {
+            text-align: left !important;
+            padding-left: 12px;
+            background-color: #ffffff;
+            font-weight: 500;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER CHÍNH -->
+    <nav class="navbar navbar-custom sticky-top">
+        <div class="container-fluid px-3 d-flex align-items-center justify-content-between">
+            <!-- LOGO: Bấm về Trang chủ -->
+            <a class="navbar-brand m-0" href="index.html">
+                <img src="c:\Users\admin\Pictures\Screenshots\Screenshot 2026-07-25 150326.png" 
+                     onerror="this.src='https://via.placeholder.com/180x40?text=HUCE+LOGO'" 
+                     alt="HUCE Logo" style="height: 42px;">
+            </a>
+
+            <!-- Search Bar -->
+            <div class="input-group search-input-group">
+                <input type="text" class="form-control" placeholder="Tìm kiếm...">
+                <button class="btn" type="button"><i class="bi bi-search"></i></button>
+            </div>
+
+            <!-- Right Menu -->
+            <div class="d-flex align-items-center gap-3">
+                <a href="index.html" class="text-dark text-decoration-none fw-semibold">
+                    <i class="bi bi-house-door-fill me-1"></i>Trang chủ
+                </a>
+                <a href="#" class="text-secondary text-decoration-none fw-medium position-relative">
+                    <i class="bi bi-bell-fill me-1"></i>Tin tức
+                    <span class="badge rounded-pill bg-danger" style="font-size: 0.65rem; padding: 2px 5px;">30</span>
+                </a>
+                
+                <!-- Profile Dropdown -->
+                <div class="dropdown">
+                    <a class="text-dark text-decoration-none dropdown-toggle d-flex align-items-center gap-2 fw-semibold" href="#" data-bs-toggle="dropdown">
+                        <img src="c:\Users\admin\Pictures\Screenshots\Screenshot 2026-07-25 152915.png" 
+                             onerror="this.src='https://via.placeholder.com/30'" 
+                             class="rounded-circle" style="width: 30px; height: 30px; object-fit: cover;" alt="Avatar">
+                        Lưu Hoàng Anh (0000968)
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="font-size: 0.85rem;">
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Thông tin cá nhân</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="login.html"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. NÚT MENU 9 CHẤM & MENU DỌC XỔ RA -->
+    <div class="sidebar-container">
+        <!-- Menu dọc -->
+        <div class="sidebar-menu" id="sidebarMenu">
+            <div class="list-group list-group-flush">
+                <a href="index.html" class="list-group-item list-group-item-action">
+                    <div><i class="bi bi-house-door-fill menu-icon"></i>TRANG CHỦ</div>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <div><i class="bi bi-display menu-icon"></i>THÔNG TIN CHUNG</div>
+                    <i class="bi bi-chevron-down small text-muted"></i>
+                </a>
+                <a href="ket-qua-hoc-tap.html" class="list-group-item list-group-item-action active">
+                    <div><i class="bi bi-mortarboard-fill menu-icon"></i>HỌC TẬP</div>
+                    <i class="bi bi-chevron-down small text-muted"></i>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <div><i class="bi bi-check-square-fill menu-icon"></i>ĐĂNG KÝ HỌC PHẦN</div>
+                    <i class="bi bi-chevron-down small text-muted"></i>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <div><i class="bi bi-credit-card-2-front-fill menu-icon"></i>HỌC PHÍ</div>
+                    <i class="bi bi-chevron-down small text-muted"></i>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <div><i class="bi bi-building-fill menu-icon"></i>KÝ TÚC XÁ</div>
+                    <i class="bi bi-chevron-down small text-muted"></i>
+                </a>
+            </div>
+            <div class="color-dots border-top">
+                <span class="color-dot dot-white"></span>
+                <span class="color-dot dot-navy"></span>
+                <span class="color-dot dot-purple"></span>
+                <span class="color-dot dot-blue"></span>
+                <span class="color-dot dot-red"></span>
+                <span class="color-dot dot-cyan"></span>
+            </div>
+        </div>
+
+        <!-- Nút bấm 9 chấm -->
+        <div class="sidebar-grid-btn" id="toggleGridBtn" onclick="toggleSidebar(event)">
+            <i class="bi bi-grid-3x3-gap-fill fs-5 text-secondary"></i>
+        </div>
+    </div>
+
+    <!-- 3. NỘI DUNG CHÍNH (BẢNG KẾT QUẢ HỌC TẬP) -->
+    <div class="container-fluid py-3 px-4">
+        <!-- Tiêu đề trang -->
+        <div class="page-title">
+            <i class="bi bi-grid-3x3-gap-fill text-secondary fs-6"></i>
+            <span>Kết quả học tập</span>
+        </div>
+
+        <!-- Khung chứa bảng -->
+        <div class="table-responsive-custom">
+            <table class="table-result">
+                <thead>
+                    <tr>
+                        <th rowspan="2" style="width: 40px;">STT</th>
+                        <th rowspan="2" style="width: 90px;">Mã học phần</th>
+                        <th rowspan="2" style="min-width: 200px;">Tên môn học/học phần</th>
+                        <th rowspan="2" style="width: 100px;">Lớp học phần</th>
+                        <th rowspan="2" style="width: 70px;">Số tín chỉ</th>
+                        <th rowspan="2" style="width: 60px;">ĐQT</th>
+                        <th colspan="2">Thường xuyên</th>
+                        <th rowspan="2" style="width: 90px;">TB thường kỳ</th>
+                        <th rowspan="2" style="width: 70px;">Được dự thi</th>
+                        <th colspan="2">ĐKT</th>
+                        <th rowspan="2" style="width: 60px;">Vắng thi</th>
+                        <th rowspan="2" style="width: 90px;">Điểm tổng kết</th>
+                        <th rowspan="2" style="width: 90px;">Thang điểm 4</th>
+                        <th rowspan="2" style="width: 70px;">Điểm chữ</th>
+                        <th rowspan="2" style="width: 90px;">Xếp loại</th>
+                        <th rowspan="2" style="width: 70px;">Ghi chú</th>
+                        <th rowspan="2" style="width: 50px;">Đạt</th>
+                    </tr>
+                    <tr>
+                        <th style="width: 45px;">1</th>
+                        <th style="width: 45px;">2</th>
+                        <th style="width: 45px;">1</th>
+                        <th style="width: 45px;">2</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- ==================== HỌC KỲ 1 2023-2024 ==================== -->
+                    <tr>
+                        <td colspan="19" class="semester-header">HK1 2023-2024</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>390111</td>
+                        <td class="text-left">Đại số tuyến tính</td>
+                        <td>68IT5</td>
+                        <td>3</td>
+                        <td></td>
+                        <td>8,00</td>
+                        <td class="text-danger-custom">2,00</td>
+                        <td class="text-danger-custom">5,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">0,50</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">2,80</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>430120</td>
+                        <td class="text-left">Giáo dục thể chất 1</td>
+                        <td>68IT5</td>
+                        <td>1</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>6,00</td>
+                        <td></td>
+                        <td></td>
+                        <td>6,00</td>
+                        <td>2,00</td>
+                        <td>C</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>440211</td>
+                        <td class="text-left">Tiếng Anh cơ bản 1</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td>8,00</td>
+                        <td>8,00</td>
+                        <td>8,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>5,90</td>
+                        <td></td>
+                        <td></td>
+                        <td>7,00</td>
+                        <td>3,00</td>
+                        <td>B</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>450101</td>
+                        <td class="text-left">Tin học đại cương</td>
+                        <td>68IT5</td>
+                        <td>3</td>
+                        <td></td>
+                        <td class="text-danger-custom">5,00</td>
+                        <td class="text-danger-custom">5,00</td>
+                        <td class="text-danger-custom">5,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>8,00</td>
+                        <td></td>
+                        <td></td>
+                        <td>6,50</td>
+                        <td>2,50</td>
+                        <td>C+</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>480111</td>
+                        <td class="text-left">Giáo dục quốc phòng 1</td>
+                        <td>68IT5</td>
+                        <td>3</td>
+                        <td></td>
+                        <td class="text-danger-custom">4,00</td>
+                        <td class="text-danger-custom">5,00</td>
+                        <td class="text-danger-custom">4,50</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">4,00</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">4,30</td>
+                        <td>1,00</td>
+                        <td>D</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>480112</td>
+                        <td class="text-left">Giáo dục quốc phòng 2</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td>6,00</td>
+                        <td>6,00</td>
+                        <td>6,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>7,00</td>
+                        <td></td>
+                        <td></td>
+                        <td>6,50</td>
+                        <td>2,50</td>
+                        <td>C+</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>480113</td>
+                        <td class="text-left">Giáo dục quốc phòng 3</td>
+                        <td>68IT5</td>
+                        <td>1</td>
+                        <td></td>
+                        <td>6,00</td>
+                        <td>7,00</td>
+                        <td>6,50</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>7,00</td>
+                        <td></td>
+                        <td></td>
+                        <td>6,80</td>
+                        <td>2,50</td>
+                        <td>C+</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>480114</td>
+                        <td class="text-left">Giáo dục quốc phòng 4</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td class="text-danger-custom">4,00</td>
+                        <td>8,00</td>
+                        <td>6,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>7,50</td>
+                        <td></td>
+                        <td></td>
+                        <td>6,80</td>
+                        <td>2,50</td>
+                        <td>C+</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>510211</td>
+                        <td class="text-left">Pháp luật đại cương</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td>6,00</td>
+                        <td class="text-danger-custom">4,00</td>
+                        <td class="text-danger-custom">5,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">3,50</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">4,30</td>
+                        <td>1,00</td>
+                        <td>D</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>941701</td>
+                        <td class="text-left">Chuyên đề giới thiệu ngành Công nghệ thông tin</td>
+                        <td>68IT5</td>
+                        <td>1</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>9,30</td>
+                        <td></td>
+                        <td></td>
+                        <td>9,30</td>
+                        <td>4,00</td>
+                        <td>A</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <!-- Thống kê HK1 2023-2024 -->
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình học kỳ hệ 10: <strong>5,44</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình học kỳ hệ 4: <strong>1,77</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình tích lũy: <strong>6,43</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình tích lũy (hệ 4): <strong>2,44</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ đã đăng ký: <strong>11</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ tích lũy: <strong>8</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ đạt: <strong>8</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ nợ tính đến hiện tại: <strong>3</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Xếp loại học lực tích lũy: <strong>Trung Bình</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Xếp loại học lực học kỳ: <strong>Yếu</strong></td><td colspan="14"></td></tr>
+
+                    <!-- ==================== HỌC KỲ 2 2023-2024 ==================== -->
+                    <tr>
+                        <td colspan="19" class="semester-header">HK2 2023-2024</td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>250103</td>
+                        <td class="text-left">Thực hành vật lý</td>
+                        <td>68IT5</td>
+                        <td>1</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>6,10</td>
+                        <td></td>
+                        <td></td>
+                        <td>6,10</td>
+                        <td>2,00</td>
+                        <td>C</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td>390121</td>
+                        <td class="text-left">Giải tích 1</td>
+                        <td>68IT5</td>
+                        <td>3</td>
+                        <td></td>
+                        <td>6,00</td>
+                        <td>6,00</td>
+                        <td>6,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">0,30</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">3,20</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td>428801</td>
+                        <td class="text-left">Triết học Mác - Lênin</td>
+                        <td>68IT5</td>
+                        <td>3</td>
+                        <td></td>
+                        <td class="text-danger-custom">1,00</td>
+                        <td class="text-danger-custom">5,00</td>
+                        <td class="text-danger-custom">3,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>6,00</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">4,50</td>
+                        <td>1,00</td>
+                        <td>D</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td>440212</td>
+                        <td class="text-left">Tiếng Anh cơ bản 2</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td class="text-danger-custom">5,00</td>
+                        <td class="text-danger-custom">4,80</td>
+                        <td class="text-danger-custom">4,90</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>5,30</td>
+                        <td></td>
+                        <td></td>
+                        <td>5,10</td>
+                        <td>1,50</td>
+                        <td>D+</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td>461727</td>
+                        <td class="text-left">Ngôn ngữ lập trình C++</td>
+                        <td>68IT5</td>
+                        <td>3</td>
+                        <td></td>
+                        <td>5,30</td>
+                        <td class="text-danger-custom">2,00</td>
+                        <td class="text-danger-custom">3,70</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td></td>
+                        <td class="text-danger-custom">1,80</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td>471754</td>
+                        <td class="text-left">Cấu trúc dữ liệu và thuật toán 1</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td>9,00</td>
+                        <td>9,00</td>
+                        <td>9,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">4,50</td>
+                        <td></td>
+                        <td></td>
+                        <td>6,80</td>
+                        <td>2,50</td>
+                        <td>C+</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>17</td>
+                        <td>531701</td>
+                        <td class="text-left">Tham quan và thực hành</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td>7,00</td>
+                        <td>7,00</td>
+                        <td>7,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>6,80</td>
+                        <td></td>
+                        <td></td>
+                        <td>6,90</td>
+                        <td>2,50</td>
+                        <td>C+</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>18</td>
+                        <td>536602</td>
+                        <td class="text-left">Kiến trúc máy tính</td>
+                        <td>68IT5</td>
+                        <td>3</td>
+                        <td></td>
+                        <td>5,50</td>
+                        <td class="text-danger-custom">3,00</td>
+                        <td class="text-danger-custom">4,30</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">2,00</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">3,10</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>19</td>
+                        <td>250101</td>
+                        <td class="text-left">Vật lý 1</td>
+                        <td>68IT5</td>
+                        <td>3</td>
+                        <td></td>
+                        <td class="text-danger-custom">4,60</td>
+                        <td>7,00</td>
+                        <td>5,80</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">1,50</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">3,70</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <!-- Thống kê HK2 2023-2024 -->
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình học kỳ hệ 10: <strong>4,21</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình học kỳ hệ 4: <strong>0,82</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình tích lũy: <strong>6,03</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình tích lũy (hệ 4): <strong>2,08</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ đã đăng ký: <strong>27</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ tích lũy: <strong>18</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ đạt: <strong>10</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ nợ tính đến hiện tại: <strong>12</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Xếp loại học lực tích lũy: <strong>Trung Bình</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Xếp loại học lực học kỳ: <strong>Kém</strong></td><td colspan="14"></td></tr>
+
+                    <!-- ==================== HỌC KỲ 1 2024-2025 ==================== -->
+                    <tr>
+                        <td colspan="19" class="semester-header">HK1 2024-2025</td>
+                    </tr>
+                    <tr>
+                        <td>20</td>
+                        <td>250101</td>
+                        <td class="text-left">Vật lý 1</td>
+                        <td>ĐQT17.67</td>
+                        <td>3</td>
+                        <td></td>
+                        <td class="text-danger-custom">4,60</td>
+                        <td>7,00</td>
+                        <td>5,80</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>7,50</td>
+                        <td></td>
+                        <td></td>
+                        <td>6,70</td>
+                        <td>2,50</td>
+                        <td>C+</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>21</td>
+                        <td>250102</td>
+                        <td class="text-left">Vật lý 2</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td class="text-danger-custom">2,00</td>
+                        <td class="text-danger-custom">3,00</td>
+                        <td class="text-danger-custom">2,50</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">1,00</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">1,80</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>22</td>
+                        <td>396602</td>
+                        <td class="text-left">Giải tích 2</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td class="text-danger-custom">5,00</td>
+                        <td>9,50</td>
+                        <td>7,30</td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>23</td>
+                        <td>406601</td>
+                        <td class="text-left">Toán học tính toán</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td class="text-danger-custom">3,00</td>
+                        <td class="text-danger-custom">2,00</td>
+                        <td class="text-danger-custom">2,50</td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>24</td>
+                        <td>430113</td>
+                        <td class="text-left">Giáo dục Thể chất 2 - Cầu lông</td>
+                        <td>LOPTC09</td>
+                        <td>1</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>6,00</td>
+                        <td></td>
+                        <td></td>
+                        <td>6,00</td>
+                        <td>2,00</td>
+                        <td>C</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>25</td>
+                        <td>440213</td>
+                        <td class="text-left">Tiếng Anh TOEIC 1</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td class="text-danger-custom">3,10</td>
+                        <td class="text-danger-custom">3,50</td>
+                        <td class="text-danger-custom">3,30</td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>26</td>
+                        <td>461706</td>
+                        <td class="text-left">Mạng máy tính</td>
+                        <td>68IT5</td>
+                        <td>3</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>6,50</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">3,30</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>27</td>
+                        <td>461762</td>
+                        <td class="text-left">Kỹ thuật truyền thông</td>
+                        <td>68IT5</td>
+                        <td>3</td>
+                        <td></td>
+                        <td class="text-danger-custom">5,00</td>
+                        <td class="text-danger-custom">1,00</td>
+                        <td class="text-danger-custom">3,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">1,50</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>28</td>
+                        <td>471732</td>
+                        <td class="text-left">Công nghệ phần mềm</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>29</td>
+                        <td>471755</td>
+                        <td class="text-left">Cấu trúc dữ liệu và thuật toán 2</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>6,50</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">3,30</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>30</td>
+                        <td>471756</td>
+                        <td class="text-left">Hệ cơ sở dữ liệu</td>
+                        <td>68IT5</td>
+                        <td>3</td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>31</td>
+                        <td>471757</td>
+                        <td class="text-left">Đồ án hệ cơ sở dữ liệu</td>
+                        <td>68IT5</td>
+                        <td>1</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>32</td>
+                        <td>471787</td>
+                        <td class="text-left">Công nghệ thiết kế WEB</td>
+                        <td>68IT5</td>
+                        <td>3</td>
+                        <td></td>
+                        <td class="text-danger-custom">5,00</td>
+                        <td>8,00</td>
+                        <td>6,50</td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>33</td>
+                        <td>390121</td>
+                        <td class="text-left">Giải tích 1</td>
+                        <td>ĐQT41.67</td>
+                        <td>3</td>
+                        <td></td>
+                        <td>6,00</td>
+                        <td>6,00</td>
+                        <td>6,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td></td>
+                        <td class="text-danger-custom">3,00</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <!-- Thống kê HK1 2024-2025 -->
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình học kỳ hệ 10: <strong>1,73</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình học kỳ hệ 4: <strong>0,24</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình tích lũy: <strong>6,13</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình tích lũy (hệ 4): <strong>2,14</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ đã đăng ký: <strong>58</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ tích lũy: <strong>21</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ đạt: <strong>3</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ nợ tính đến hiện tại: <strong>28</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Xếp loại học lực tích lũy: <strong>Trung Bình</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Xếp loại học lực học kỳ: <strong>Kém</strong></td><td colspan="14"></td></tr>
+
+                    <!-- ==================== HỌC KỲ 2 2024-2025 ==================== -->
+                    <tr>
+                        <td colspan="19" class="semester-header">HK2 2024-2025</td>
+                    </tr>
+                    <tr>
+                        <td>34</td>
+                        <td>400101</td>
+                        <td class="text-left">Xác suất thống kê</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td>7,50</td>
+                        <td>7,00</td>
+                        <td>7,30</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">2,00</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">4,60</td>
+                        <td>1,00</td>
+                        <td>D</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>35</td>
+                        <td>401712</td>
+                        <td class="text-left">Toán rời rạc</td>
+                        <td>68IT5</td>
+                        <td>3</td>
+                        <td></td>
+                        <td>8,70</td>
+                        <td class="text-danger-custom">3,00</td>
+                        <td>5,90</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td></td>
+                        <td class="text-danger-custom">2,90</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>36</td>
+                        <td>428802</td>
+                        <td class="text-left">Kinh tế chính trị Mác - Lênin</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>37</td>
+                        <td>430117</td>
+                        <td class="text-left">Giáo dục thể chất 3 - Cầu lông</td>
+                        <td>LOPTC05</td>
+                        <td>1</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">3,00</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">3,00</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>38</td>
+                        <td>461730</td>
+                        <td class="text-left">Phương pháp lập trình hướng đối tượng</td>
+                        <td>68IT5</td>
+                        <td>3</td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>39</td>
+                        <td>461731</td>
+                        <td class="text-left">Đồ án phương pháp lập trình hướng đối tượng</td>
+                        <td>68IT5</td>
+                        <td>1</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>40</td>
+                        <td>461751</td>
+                        <td class="text-left">An toàn bảo mật thông tin</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td class="text-danger-custom">4,00</td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td class="text-danger-custom">2,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">1,00</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>41</td>
+                        <td>471733</td>
+                        <td class="text-left">Phân tích và thiết kế hệ thống thông tin</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td>8,00</td>
+                        <td class="text-danger-custom">4,20</td>
+                        <td>6,10</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">3,00</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">4,60</td>
+                        <td>1,00</td>
+                        <td>D</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>42</td>
+                        <td>471734</td>
+                        <td class="text-left">Đồ án Phân tích và thiết kế hệ thống thông tin</td>
+                        <td>68IT5</td>
+                        <td>1</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>43</td>
+                        <td>531702</td>
+                        <td class="text-left">Cơ sở hệ điều hành</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td class="text-danger-custom">2,00</td>
+                        <td>5,60</td>
+                        <td class="text-danger-custom">3,80</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">3,50</td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-danger-custom">3,70</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>44</td>
+                        <td>531788</td>
+                        <td class="text-left">Lập trình ứng dụng cho kỹ thuật</td>
+                        <td>68IT5</td>
+                        <td>2</td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <!-- Thống kê HK2 2024-2025 -->
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình học kỳ hệ 10: <strong>1,83</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình học kỳ hệ 4: <strong>0,20</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình tích lũy: <strong>5,88</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình tích lũy (hệ 4): <strong>1,96</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ đã đăng ký: <strong>78</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ tích lũy: <strong>25</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ đạt: <strong>4</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ nợ tính đến hiện tại: <strong>16</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Xếp loại học lực tích lũy: <strong>Kém</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Xếp loại học lực học kỳ: <strong>Kém</strong></td><td colspan="14"></td></tr>
+
+                    <!-- ==================== HỌC KỲ 2 2025-2026 ==================== -->
+                    <tr>
+                        <td colspan="19" class="semester-header">HK2 2025-2026</td>
+                    </tr>
+                    <tr>
+                        <td>45</td>
+                        <td>418801</td>
+                        <td class="text-left">Lịch sử Đảng cộng sản Việt Nam</td>
+                        <td>68BDS2</td>
+                        <td>2</td>
+                        <td></td>
+                        <td>8,00</td>
+                        <td>9,00</td>
+                        <td>8,50</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>9,00</td>
+                        <td></td>
+                        <td></td>
+                        <td>8,60</td>
+                        <td>4,00</td>
+                        <td>A</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>46</td>
+                        <td>418802</td>
+                        <td class="text-left">Tư tưởng Hồ Chí Minh</td>
+                        <td>68KT2</td>
+                        <td>2</td>
+                        <td></td>
+                        <td>10,00</td>
+                        <td>7,00</td>
+                        <td>8,50</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>47</td>
+                        <td>461716</td>
+                        <td class="text-left">Trí tuệ nhân tạo</td>
+                        <td>68MHT2</td>
+                        <td>3</td>
+                        <td></td>
+                        <td>7,00</td>
+                        <td>6,00</td>
+                        <td>6,50</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>8,00</td>
+                        <td></td>
+                        <td></td>
+                        <td>7,40</td>
+                        <td>3,00</td>
+                        <td>B</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>48</td>
+                        <td>471790</td>
+                        <td class="text-left">C# Winform</td>
+                        <td>68PM4</td>
+                        <td>3</td>
+                        <td></td>
+                        <td>6,80</td>
+                        <td>8,00</td>
+                        <td>7,40</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>9,00</td>
+                        <td></td>
+                        <td></td>
+                        <td>8,10</td>
+                        <td>4,00</td>
+                        <td>A</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>49</td>
+                        <td>471792</td>
+                        <td class="text-left">Phần mềm nguồn mở</td>
+                        <td>68PM4</td>
+                        <td>3</td>
+                        <td></td>
+                        <td>8,00</td>
+                        <td>8,50</td>
+                        <td>8,25</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>6,00</td>
+                        <td></td>
+                        <td></td>
+                        <td>7,35</td>
+                        <td>3,00</td>
+                        <td>B</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>50</td>
+                        <td>471794</td>
+                        <td class="text-left">Phát triển ứng dụng cho thiết bị di động</td>
+                        <td>68PM4</td>
+                        <td>3</td>
+                        <td></td>
+                        <td>9,80</td>
+                        <td>9,80</td>
+                        <td>9,80</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">2,50</td>
+                        <td></td>
+                        <td></td>
+                        <td>6,20</td>
+                        <td>2,00</td>
+                        <td>C</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <tr>
+                        <td>51</td>
+                        <td>471795</td>
+                        <td class="text-left">Đồ án Phát triển ứng dụng cho thiết bị di động</td>
+                        <td>68PM4</td>
+                        <td>1</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td class="text-danger-custom">0,00</td>
+                        <td></td>
+                        <td></td>
+                        <td>0,00</td>
+                        <td>0,00</td>
+                        <td class="fw-bold text-danger-custom">F</td>
+                        <td>Không đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-x-circle-fill status-icon-fail"></i></td>
+                    </tr>
+                    <tr>
+                        <td>52</td>
+                        <td>471796</td>
+                        <td class="text-left">Quản lý dự án công nghệ thông tin</td>
+                        <td>68PM4</td>
+                        <td>2</td>
+                        <td></td>
+                        <td>8,00</td>
+                        <td>8,00</td>
+                        <td>8,00</td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                        <td>9,00</td>
+                        <td></td>
+                        <td></td>
+                        <td>8,30</td>
+                        <td>4,00</td>
+                        <td>A</td>
+                        <td>Đạt</td>
+                        <td></td>
+                        <td><i class="bi bi-check-circle-fill status-icon-pass"></i></td>
+                    </tr>
+                    <!-- Thống kê HK2 2025-2026 (Cập nhật mới) -->
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình học kỳ hệ 10: <strong>6,47</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình học kỳ hệ 4: <strong>2,52</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình tích lũy: <strong>6,33</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Điểm trung bình tích lũy (hệ 4): <strong>2,22</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ đã đăng ký: <strong>88</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ tích lũy: <strong>38</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ đạt: <strong>13</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Tổng số tín chỉ nợ tính đến hiện tại: <strong>14</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Xếp loại học lực tích lũy: <strong>Trung Bình</strong></td><td colspan="14"></td></tr>
+                    <tr class="summary-row"><td colspan="5">Xếp loại học lực học kỳ: <strong>Trung Bình</strong></td><td colspan="14"></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script Toggle Sidebar Menu -->
+    <script>
+        function toggleSidebar(e) {
+            e.stopPropagation();
+            const menu = document.getElementById('sidebarMenu');
+            menu.classList.toggle('show');
+        }
+
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('sidebarMenu');
+            const btn = document.getElementById('toggleGridBtn');
+            if (menu && !menu.contains(e.target) && !btn.contains(e.target)) {
+                menu.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>

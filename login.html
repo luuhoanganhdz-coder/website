@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cổng thông tin sinh viên - Đăng nhập</title>
+    <!-- Bootstrap 5 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        /* Top Header Logo */
+        .top-header { background-color: #002b5b; padding: 12px 0; border-bottom: 3px solid #ffc107; }
+        
+        /* Navigation Tabs */
+        .nav-tabs-custom { border-bottom: 1px solid #dee2e6; }
+        .nav-tabs-custom .nav-link { color: #004085; font-weight: bold; border: none; font-size: 0.9rem; text-transform: uppercase; margin-right: 15px; padding-left: 0; padding-right: 0; }
+        .nav-tabs-custom .nav-link.active { color: #0056b3; border-bottom: 2px solid #0056b3; background: transparent; }
+        
+        /* News Item Style */
+        .news-date-box { background-color: #0056b3; color: white; width: 65px; text-align: center; border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+        .news-date-box .month { font-size: 0.7rem; background-color: #004085; padding: 2px 0; text-transform: uppercase; }
+        .news-date-box .day { font-size: 1.4rem; font-weight: bold; padding: 2px 0; }
+        .news-title { color: #002b5b; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+        .news-title:hover { color: #0056b3; text-decoration: underline; }
+        .news-detail-link { color: #dc3545; font-size: 0.78rem; font-style: italic; text-decoration: none; }
+        
+        /* Login Box Styling */
+        .login-card { background: rgba(255, 255, 255, 0.95); border-radius: 10px; border: 1px solid #d1dbe5; box-shadow: 0 4px 15px rgba(0,0,0,0.08); padding: 20px; }
+        .login-title { color: #0056b3; font-weight: 700; font-size: 0.95rem; text-align: center; letter-spacing: 0.5px; }
+        .login-subtitle { color: #0056b3; font-weight: 700; font-size: 0.9rem; text-align: center; margin-bottom: 15px; text-transform: uppercase; }
+        .btn-orange { background-color: #ff5722; color: white; font-weight: bold; font-size: 0.9rem; border: none; text-transform: uppercase; }
+        .btn-orange:hover { background-color: #e64a19; color: white; }
+        .captcha-box { background-color: #e2e8f0; border-radius: 4px; font-family: 'Courier New', Courier, monospace; font-weight: bold; letter-spacing: 4px; font-size: 1.1rem; color: #1a365d; user-select: none; text-decoration: line-through; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER CHÍNH -->
+    <header class="top-header">
+        <div class="container-fluid d-flex justify-content-center align-items-center">
+            <div class="d-flex align-items-center text-white">
+                <img src="c:\Users\admin\Pictures\logo hucee.png" class="me-3 rounded" alt="Logo HUCE">
+                <div>
+                    <h5 class="fw-bold m-0 text-uppercase" style="letter-spacing: 1px;">TRƯỜNG ĐẠI HỌC XÂY DỰNG HÀ NỘI</h5>
+                    <small style="font-size: 0.75rem; letter-spacing: 0.5px;">Hanoi University of Civil Engineering</small>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. NỘI DUNG MAIN (BỐ CỤC 2 CỘT) -->
+    <div class="container-fluid my-4 px-4" style="max-width: 1400px;">
+        <div class="row g-4">
+            
+            <!-- CỘT BÊN TRÁI: NAV TABS & BẢNG TIN -->
+            <div class="col-lg-8 col-md-7">
+                
+                <!-- Thanh Tìm kiếm nhỏ -->
+                <div class="d-flex justify-content-end mb-2">
+                    <button class="btn btn-sm btn-outline-secondary" style="font-size: 0.75rem;"><i class="bi bi-search me-1"></i>Tìm kiếm</button>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <ul class="nav nav-tabs nav-tabs-custom mb-3">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">ĐÀO TẠO</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">QUY CHẾ - QUY ĐỊNH</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">HƯỚNG DẪN SỬ DỤNG HỆ THỐNG</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">BIỂU MẪU</a>
+                    </li>
+                </ul>
+
+                <!-- Danh sách Tin tức chính xác theo ảnh -->
+                <div class="news-list">
+                    
+                    <!-- Item 1 -->
+                    <div class="d-flex align-items-start gap-3 py-2 border-bottom">
+                        <div class="news-date-box">
+                            <div class="month">Tháng 07</div>
+                            <div class="day">21</div>
+                        </div>
+                        <div>
+                            <a href="#" class="news-title">Kết quả thi đánh giá trình độ tháng 7.2026</a>
+                            <span class="badge bg-danger ms-1" style="font-size: 0.6rem;">new</span>
+                            <div><a href="#" class="news-detail-link">Xem chi tiết</a></div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="d-flex align-items-start gap-3 py-2 border-bottom">
+                        <div class="news-date-box">
+                            <div class="month">Tháng 07</div>
+                            <div class="day">10</div>
+                        </div>
+                        <div>
+                            <a href="#" class="news-title">Thông báo tổ chức khóa học tiếng Anh tăng cường cho sinh viên K63-68 hệ đại học chính quy thi chuẩn đầu ra</a>
+                            <span class="badge bg-danger ms-1" style="font-size: 0.6rem;">new</span>
+                            <div><a href="#" class="news-detail-link">Xem chi tiết</a></div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="d-flex align-items-start gap-3 py-2 border-bottom">
+                        <div class="news-date-box">
+                            <div class="month">Tháng 07</div>
+                            <div class="day">10</div>
+                        </div>
+                        <div>
+                            <a href="#" class="news-title">Danh sách thi đánh giá trình độ tiếng Anh tháng 7.2026</a>
+                            <span class="badge bg-danger ms-1" style="font-size: 0.6rem;">new</span>
+                            <div><a href="#" class="news-detail-link">Xem chi tiết</a></div>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="d-flex align-items-start gap-3 py-2 border-bottom">
+                        <div class="news-date-box">
+                            <div class="month">Tháng 07</div>
+                            <div class="day">10</div>
+                        </div>
+                        <div>
+                            <a href="#" class="news-title">Thông báo về việc triển khai công tác lấy ý kiến phản của người học về hoạt động giảng dạy học phần Block 2 HKII & HKIII năm học 2025-2026</a>
+                            <span class="badge bg-danger ms-1" style="font-size: 0.6rem;">new</span>
+                            <div><a href="#" class="news-detail-link">Xem chi tiết</a></div>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="d-flex align-items-start gap-3 py-2 border-bottom">
+                        <div class="news-date-box">
+                            <div class="month">Tháng 07</div>
+                            <div class="day">09</div>
+                        </div>
+                        <div>
+                            <a href="#" class="news-title">Thông báo kế hoạch đăng ký môn học lớp nguyện vọng đợt 1 năm học 2026-2027 (Danh sách mở kèm theo cập nhật ngày 20/07/2026)</a>
+                            <span class="badge bg-danger ms-1" style="font-size: 0.6rem;">new</span>
+                            <div><a href="#" class="news-detail-link">Xem chi tiết</a></div>
+                        </div>
+                    </div>
+
+                    <!-- Item 6 -->
+                    <div class="d-flex align-items-start gap-3 py-2 border-bottom">
+                        <div class="news-date-box">
+                            <div class="month">Tháng 07</div>
+                            <div class="day">03</div>
+                        </div>
+                        <div>
+                            <a href="#" class="news-title">Thông báo kế hoạch thực tập tốt nghiệp và đồ án tốt nghiệp đợt 1 năm học 2026-2027</a>
+                            <span class="badge bg-danger ms-1" style="font-size: 0.6rem;">new</span>
+                            <div><a href="#" class="news-detail-link">Xem chi tiết</a></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Nút Xem thêm -->
+                <div class="text-end mt-3">
+                    <a href="#" class="text-danger fw-bold text-decoration-none" style="font-size: 0.85rem;">XEM THÊM</a>
+                </div>
+
+            </div>
+
+            <!-- CỘT BÊN PHẢI: KHUNG ĐĂNG NHẬP -->
+            <div class="col-lg-4 col-md-5">
+                <div class="login-card">
+                    <div class="login-title">CỔNG THÔNG TIN</div>
+                    <div class="login-title mb-2">SINH VIÊN</div>
+                    <div class="login-subtitle">ĐĂNG NHẬP HỆ THỐNG</div>
+
+                    <form onsubmit="handleLogin(event)">
+                        <!-- MSSV -->
+                        <div class="mb-2">
+                            <input type="text" id="username" class="form-control form-control-sm" placeholder="Nhập mã sinh viên" value="0000968" required>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-2">
+                            <input type="password" id="password" class="form-control form-control-sm" placeholder="Nhập mật khẩu" value="11111" required>
+                        </div>
+
+                        <!-- Checkbox Đã tốt nghiệp -->
+                        <div class="text-end mb-2">
+                            <label class="form-check-label text-secondary" style="font-size: 0.75rem;">
+                                <input class="form-check-input" type="checkbox"> Đã tốt nghiệp
+                            </label>
+                        </div>
+
+                        <!-- Captcha -->
+                        <div class="row g-1 mb-3 align-items-center">
+                            <div class="col-5">
+                                <input type="text" id="captchaInput" class="form-control form-control-sm" placeholder="Nhập mã" required>
+                            </div>
+                            <div class="col-1 text-center">
+                                <a href="#" class="text-secondary" onclick="generateCaptcha()"><i class="bi bi-arrow-repeat fs-6"></i></a>
+                            </div>
+                            <div class="col-6">
+                                <div class="captcha-box text-center py-1" id="captchaText">G K K Y</div>
+                            </div>
+                        </div>
+
+                        <!-- Alert Lỗi -->
+                        <div class="alert alert-danger d-none py-1 px-2 small mb-2" id="errorAlert"></div>
+
+                        <!-- Nút Đăng nhập -->
+                        <button type="submit" class="btn btn-orange w-100 py-2 mb-2">ĐĂNG NHẬP</button>
+
+                        <!-- Nút SSO Microsoft -->
+                        <button type="button" class="btn btn-outline-secondary w-100 py-1 mb-3 d-flex align-items-center justify-content-center gap-2" style="font-size: 0.85rem;">
+                            <img src="c:\Users\admin\Pictures\logo hucee.png" style="width: 16px;" alt="MS Logo">
+                            SSO Office 365
+                        </button>
+
+                        <!-- Nút Phụ huynh -->
+                        <div class="text-end">
+                            <a href="#" class="btn btn-sm btn-info text-white py-1 px-2" style="font-size: 0.7rem; background-color: #26a69a; border: none;">Dành cho phụ huynh</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Hàm tạo Mã Captcha ngẫu nhiên
+        function generateCaptcha() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            let captcha = '';
+            for (let i = 0; i < 4; i++) {
+                captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('captchaText').innerText = captcha.split('').join(' ');
+        }
+
+        // Xử lý sự kiện Submit Form Đăng nhập
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const captchaInput = document.getElementById('captchaInput').value.replace(/\s+/g, '').toUpperCase();
+            const captchaText = document.getElementById('captchaText').innerText.replace(/\s+/g, '');
+            const errorAlert = document.getElementById('errorAlert');
+
+            if (captchaInput !== captchaText) {
+                errorAlert.innerText = 'Mã xác nhận không đúng!';
+                errorAlert.classList.remove('d-none');
+                generateCaptcha();
+                return;
+            }
+
+            // Kiểm tra MSSV và Password chuẩn
+            if (user === '0000968' && pass === '11111') {
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userMSSV', '0000968');
+                window.location.href = 'index.html'; // Chuyển sang trang Dashboard
+            } else {
+                errorAlert.innerText = 'Tài khoản hoặc mật khẩu không đúng!';
+                errorAlert.classList.remove('d-none');
+            }
+        }
+
+        // Chạy tạo captcha khi vừa mở trang
+        generateCaptcha();
+    </script>
+</body>
+</html>

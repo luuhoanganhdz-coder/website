@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang chủ - HUCE PORTAL</title>
+    <!-- Bootstrap 5 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            background-color: #e9ecef; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+            font-size: 0.8rem; 
+            color: #333; 
+        }
+
+        /* 1. Header Navbar */
+        .navbar-custom { 
+            background-color: #ffffff; 
+            border-bottom: 1px solid #dee2e6; 
+            padding: 6px 20px; 
+        }
+        .search-input-group { width: 320px; }
+        .search-input-group .form-control { 
+            border-radius: 20px 0 0 20px; 
+            border-right: none; 
+            background-color: #f8f9fa; 
+            font-size: 0.8rem; 
+        }
+        .search-input-group .btn { 
+            border-radius: 0 20px 20px 0; 
+            border-left: none; 
+            background-color: #f8f9fa; 
+            color: #6c757d; 
+        }
+
+        /* 2. Floating 9-Dots Grid Sidebar Menu */
+        .sidebar-container { 
+            position: fixed; 
+            left: 0; 
+            top: 70px; 
+            z-index: 1050; 
+            display: flex; 
+            align-items: flex-start; 
+        }
+        .sidebar-grid-btn { 
+            background-color: #ffffff; 
+            border: 1px solid #ced4da; 
+            border-left: none; 
+            padding: 10px 12px; 
+            border-radius: 0 4px 4px 0; 
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.05); 
+            cursor: pointer; 
+        }
+        .sidebar-menu { 
+            width: 220px; 
+            background: #ffffff; 
+            border: 1px solid #dee2e6; 
+            border-radius: 0 4px 4px 0; 
+            box-shadow: 4px 4px 12px rgba(0,0,0,0.1); 
+            display: none; 
+        }
+        .sidebar-menu.show { display: block; }
+        .sidebar-menu .list-group-item { 
+            font-size: 0.78rem; 
+            font-weight: 600; 
+            color: #495057; 
+            text-transform: uppercase; 
+            border-left: none; 
+            border-right: none; 
+            padding: 12px 15px; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            text-decoration: none;
+        }
+        .sidebar-menu .list-group-item:hover { 
+            background-color: #f8f9fa; 
+            color: #007bff; 
+        }
+
+        /* 3. Cards & Dashboard Styling */
+        .card-custom {
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+            margin-bottom: 15px;
+        }
+        
+        .student-info-title {
+            font-weight: 700;
+            color: #495057;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        /* Quick Action Cards Bar */
+        .action-card {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 12px 8px;
+            text-align: center;
+            color: #495057;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        .action-card:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            color: #007bff;
+        }
+        .action-card i {
+            font-size: 1.5rem;
+            color: #3b82f6;
+            margin-bottom: 6px;
+        }
+        .action-card span {
+            font-size: 0.75rem;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        /* Widget Notice Cards */
+        .widget-card {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px 14px;
+            position: relative;
+        }
+        .widget-blue { background-color: #e0f2fe; border-color: #bae6fd; }
+        .widget-orange { background-color: #fef3c7; border-color: #fde68a; }
+
+        /* Chart Placeholder Blur */
+        .chart-placeholder {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 4px;
+            color: #64748b;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+        .chart-placeholder::before {
+            content: "";
+            position: absolute;
+            width: 80%;
+            height: 60%;
+            background: repeating-linear-gradient(90deg, #cbd5e1 0, #cbd5e1 15px, transparent 15px, transparent 30px);
+            filter: blur(4px);
+            opacity: 0.5;
+        }
+
+        /* Table Lớp Học Phần */
+        .table-course {
+            font-size: 0.78rem;
+            margin-bottom: 0;
+        }
+        .table-course th {
+            background-color: #f8f9fa;
+            color: #6c757d;
+            font-weight: 600;
+        }
+        .table-course td {
+            vertical-align: middle;
+        }
+
+        /* Footer */
+        .footer-text {
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.75rem;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER BAR -->
+    <nav class="navbar navbar-custom sticky-top">
+        <div class="container-fluid px-3 d-flex align-items-center justify-content-between">
+            <!-- Logo TRƯỜNG ĐẠI HỌC XÂY DỰNG HÀ NỘI -->
+            <a class="navbar-brand m-0 d-flex align-items-center gap-2" href="index.html">
+                <img src="c:\Users\admin\Pictures\Screenshots\Screenshot 2026-07-25 150326.png" 
+                     onerror="this.src='https://via.placeholder.com/180x40?text=HUCE+LOGO'" 
+                     alt="HUCE Logo" style="height: 38px;">
+            </a>
+
+            <!-- Thanh tìm kiếm -->
+            <div class="input-group search-input-group">
+                <input type="text" class="form-control" placeholder="Tìm kiếm...">
+                <button class="btn" type="button"><i class="bi bi-search"></i></button>
+            </div>
+
+            <!-- Menu bên phải -->
+            <div class="d-flex align-items-center gap-3">
+                <a href="index.html" class="text-dark text-decoration-none fw-semibold">
+                    <i class="bi bi-house-door-fill me-1"></i>Trang chủ
+                </a>
+                <a href="#" class="text-secondary text-decoration-none fw-medium position-relative">
+                    <i class="bi bi-bell-fill me-1"></i>Tin tức
+                    <span class="badge rounded-pill bg-danger" style="font-size: 0.65rem; padding: 2px 5px;">30</span>
+                </a>
+                
+                <!-- Profile Student Dropdown -->
+                <div class="dropdown">
+                    <a class="text-dark text-decoration-none dropdown-toggle d-flex align-items-center gap-2 fw-semibold" href="#" data-bs-toggle="dropdown">
+                        <img src="c:\Users\admin\Pictures\Screenshots\Screenshot 2026-07-25 152915.png" 
+                             onerror="this.src='https://via.placeholder.com/30'" 
+                             class="rounded-circle" style="width: 30px; height: 30px; object-fit: cover;" alt="Avatar">
+                        Lưu Hoàng Anh (0000968)
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="font-size: 0.85rem;">
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Thông tin cá nhân</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="login.html"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. NÚT MENU 9 CHẤM XỔ RA -->
+    <div class="sidebar-container">
+        <div class="sidebar-menu" id="sidebarMenu">
+            <div class="list-group list-group-flush">
+                <a href="index.html" class="list-group-item list-group-item-action active">
+                    <div><i class="bi bi-house-door-fill me-2"></i>TRANG CHỦ</div>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <div><i class="bi bi-display me-2"></i>THÔNG TIN CHUNG</div>
+                </a>
+                <a href="ket-qua-hoc-tap.html" class="list-group-item list-group-item-action">
+                    <div><i class="bi bi-mortarboard-fill me-2"></i>HỌC TẬP</div>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <div><i class="bi bi-check-square-fill me-2"></i>ĐĂNG KÝ HỌC PHẦN</div>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <div><i class="bi bi-credit-card-2-front-fill me-2"></i>HỌC PHÍ</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="sidebar-grid-btn" id="toggleGridBtn" onclick="toggleSidebar(event)">
+            <i class="bi bi-grid-3x3-gap-fill fs-5 text-secondary"></i>
+        </div>
+    </div>
+
+    <!-- 3. NỘI DUNG CHÍNH (DASHBOARD) -->
+    <div class="container-fluid py-3 px-4" style="max-width: 1400px;">
+        
+        <!-- ROW 1: Thông tin sinh viên & Nhắc nhở -->
+        <div class="row g-3">
+            <!-- Khung Thông Tin Sinh Viên -->
+            <div class="col-lg-7">
+                <div class="card-custom p-3 h-100">
+                    <div class="student-info-title">Thông tin sinh viên</div>
+                    <div class="row align-items-center">
+                        <div class="col-md-3 text-center mb-2 mb-md-0">
+                            <img src="c:\Users\admin\Pictures\Screenshots\Screenshot 2026-07-25 152915.png" 
+                                 onerror="this.src='https://via.placeholder.com/100x120'" 
+                                 alt="Ảnh sinh viên" class="img-thumbnail" style="width: 100px; height: 125px; object-fit: cover;">
+                            <div class="mt-2">
+                                <a href="#" class="text-primary text-decoration-none fw-semibold" style="font-size: 0.75rem;">Xem chi tiết</a>
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <span class="text-muted">MSSV:</span> <strong class="text-dark">0000968</strong>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted">Lớp học:</span> <strong class="text-dark">68PM4</strong>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted">Họ tên:</span> <strong class="text-dark">Lưu Hoàng Anh</strong>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted">Khóa học:</span> <strong class="text-dark">Khóa 68 (2023)</strong>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted">Giới tính:</span> <strong class="text-dark">Nam</strong>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted">Bậc đào tạo:</span> <strong class="text-dark">Đại học-B7</strong>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted">Ngày sinh:</span> <strong class="text-dark">23/05/2005</strong>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted">Loại hình đào tạo:</span> <strong class="text-dark">Chính quy</strong>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted">Nơi sinh:</span> <strong class="text-dark">Hưng Yên</strong>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted">Ngành:</span> <strong class="text-dark">Công nghệ thông tin</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khung Nhắc nhở & Lịch trong tuần -->
+            <div class="col-lg-5">
+                <div class="d-flex flex-column gap-2 h-100">
+                    <!-- Khung thông báo -->
+                    <div class="card-custom p-3 flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <div class="text-muted small">Nhắc nhở mới, chưa xem</div>
+                                <div class="display-6 fw-bold my-1">1</div>
+                                <div class="text-muted" style="font-size: 0.72rem; max-width: 280px; line-height: 1.3;">
+                                    Từ ngày 20/7/2026 đến ngày 24/7/2026. Thời gian thu tiền: từ ngày 27/7/2026 đến 14h ngày 30/7/2026. Sinh viên nộp tiền bằng các hình thức...
+                                </div>
+                                <a href="#" class="text-primary text-decoration-none small">Xem chi tiết...</a>
+                            </div>
+                            <div class="rounded-circle bg-light p-2 text-secondary">
+                                <i class="bi bi-bell fs-4"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2 Khung Lịch Học / Thi -->
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <div class="widget-card widget-blue">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="text-muted small">Lịch học trong tuần</div>
+                                        <div class="fs-3 fw-bold text-dark">0</div>
+                                        <a href="#" class="text-primary text-decoration-none" style="font-size: 0.7rem;">Xem chi tiết</a>
+                                    </div>
+                                    <div class="bg-white rounded-circle p-2 text-info shadow-sm">
+                                        <i class="bi bi-calendar-event fs-5"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="widget-card widget-orange">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="text-muted small">Lịch thi trong tuần</div>
+                                        <div class="fs-3 fw-bold text-dark">0</div>
+                                        <a href="#" class="text-warning text-decoration-none" style="font-size: 0.7rem;">Xem chi tiết</a>
+                                    </div>
+                                    <div class="bg-white rounded-circle p-2 text-warning shadow-sm">
+                                        <i class="bi bi-calendar-check fs-5"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROW 2: Dải Nút Chức Năng Nhanh (Grid 9 thẻ) -->
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-md-5 row-cols-lg-9 g-2 my-2">
+            <div class="col">
+                <a href="#" class="action-card">
+                    <i class="bi bi-person-vcard"></i>
+                    <span>Thông tin sinh viên</span>
+                </a>
+            </div>
+            <div class="col">
+                <a href="ket-qua-hoc-tap.html" class="action-card">
+                    <i class="bi bi-bar-chart-line"></i>
+                    <span>Kết quả học tập</span>
+                </a>
+            </div>
+            <div class="col">
+                <a href="#" class="action-card">
+                    <i class="bi bi-calendar3"></i>
+                    <span>Lịch theo tuần</span>
+                </a>
+            </div>
+            <div class="col">
+                <a href="#" class="action-card">
+                    <i class="bi bi-journal-bookmark"></i>
+                    <span>Lịch theo tiến độ</span>
+                </a>
+            </div>
+            <div class="col">
+                <a href="#" class="action-card">
+                    <i class="bi bi-grid-3x3"></i>
+                    <span>Chương trình khung</span>
+                </a>
+            </div>
+            <div class="col">
+                <a href="#" class="action-card">
+                    <i class="bi bi-currency-dollar"></i>
+                    <span>Tra cứu học phí, lệ phí</span>
+                </a>
+            </div>
+            <div class="col">
+                <a href="#" class="action-card">
+                    <i class="bi bi-credit-card"></i>
+                    <span>Thanh toán trực tuyến</span>
+                </a>
+            </div>
+            <div class="col">
+                <a href="#" class="action-card">
+                    <i class="bi bi-house-gear"></i>
+                    <span>Thanh toán nội trú KTX</span>
+                </a>
+            </div>
+            <div class="col">
+                <a href="#" class="action-card">
+                    <i class="bi bi-file-earmark-text"></i>
+                    <span>Phiếu thu tổng hợp</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- ROW 3: Bảng Tiến Độ / Lớp Học Phần -->
+        <div class="row g-3 mt-1">
+            <!-- Kết quả học tập -->
+            <div class="col-lg-4">
+                <div class="card-custom p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <strong class="text-dark">Kết quả học tập</strong>
+                        <select class="form-select form-select-sm w-auto style-select">
+                            <option>HK1 2026-2027</option>
+                        </select>
+                    </div>
+                    <div class="chart-placeholder">
+                        <span style="position: relative; z-index: 2;">Chưa có dữ liệu hiển thị</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tiến độ học tập -->
+            <div class="col-lg-4">
+                <div class="card-custom p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <strong class="text-dark">Tiến độ học tập</strong>
+                    </div>
+                    <div class="chart-placeholder">
+                        <span style="position: relative; z-index: 2;">Chưa có dữ liệu hiển thị</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lớp học phần -->
+            <div class="col-lg-4">
+                <div class="card-custom p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <strong class="text-dark">Lớp học phần</strong>
+                        <select class="form-select form-select-sm w-auto style-select">
+                            <option>HK1 2026-2027</option>
+                        </select>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover table-course">
+                            <thead>
+                                <tr>
+                                    <th>Môn học/học phần</th>
+                                    <th class="text-end">Số tín chỉ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <a href="#" class="text-primary text-decoration-none">396602</a><br>
+                                        <span class="text-secondary">Giải tích 2</span>
+                                    </td>
+                                    <td class="text-end align-middle">2</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <a href="#" class="text-primary text-decoration-none">471732</a><br>
+                                        <span class="text-secondary">Công nghệ phần mềm</span>
+                                    </td>
+                                    <td class="text-end align-middle">2</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <a href="#" class="text-primary text-decoration-none">428803</a><br>
+                                        <span class="text-secondary">Chủ nghĩa xã hội khoa học</span>
+                                    </td>
+                                    <td class="text-end align-middle">2</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <a href="#" class="text-primary text-decoration-none">406601</a><br>
+                                        <span class="text-secondary">Toán học tính toán</span>
+                                    </td>
+                                    <td class="text-end align-middle">2</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer-text">
+            Mọi thắc mắc về hệ thống cần được giải đáp vui lòng liên hệ hotline <strong>(024)38630001</strong> hoặc Email: <strong>ttcntt@huce.edu.vn</strong>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script Toggle 9-dots Menu -->
+    <script>
+        function toggleSidebar(e) {
+            e.stopPropagation();
+            const menu = document.getElementById('sidebarMenu');
+            menu.classList.toggle('show');
+        }
+
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('sidebarMenu');
+            const btn = document.getElementById('toggleGridBtn');
+            if (menu && !menu.contains(e.target) && !btn.contains(e.target)) {
+                menu.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
